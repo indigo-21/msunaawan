@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchMapImage, fetchMapLists } from "../../util/http";
 import { Spinner, Typography } from "@material-tailwind/react";
 import RoutingMachine from "./RoutineMachine";
+import { getEventsForBuilding } from "../../helpers/gensanEvents";
 
 export default function MapCustom({
     mapUri,
@@ -21,6 +22,7 @@ export default function MapCustom({
     tenantName,
     folderName,
     baseUrl,
+    eventUri,
 }) {
     const [mapMarker, setMapMarker] = useState([0, 0]);
     const [mapCenter, setMapCenter] = useState(center);
@@ -34,9 +36,14 @@ export default function MapCustom({
     });
 
     const { data: mapLists, isLoading } = useQuery({
-        queryKey: ["mapData"],
+        queryKey: ["mapData", tenantName],
         queryFn: () => fetchMapLists(mapUri),
         // refetchInterval: 5000,
+    });
+    const { data: eventLists } = useQuery({
+        queryKey: ["events", tenantName],
+        queryFn: () => fetchMapLists(eventUri),
+        enabled: !!eventUri,
     });
 
     const { data: buildingImage, isLoading: isImageLoading } = useQuery({
@@ -176,6 +183,7 @@ export default function MapCustom({
                     isImageLoading={isImageLoading}
                     setRoute={setRoute}
                     route={route}
+                    events={getEventsForBuilding(eventLists, mapData.Title)}
                 />
             )}
         </div>

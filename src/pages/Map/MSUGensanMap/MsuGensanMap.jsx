@@ -1,4 +1,5 @@
 import MapCustom from "../MapCustom";
+import { GENSAN_EVENTS_URI } from "../../../helpers/gensanEvents";
 
 const dateNow = new Date().toISOString();
 const tenantName = "GENSAN";
@@ -47,6 +48,7 @@ const MsuGensanMap = () => {
             tenantName={tenantName}
             folderName={folderName}
             baseUrl={baseUrl}
+            eventUri={GENSAN_EVENTS_URI}
         />
     );
 };

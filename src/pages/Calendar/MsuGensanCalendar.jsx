@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchMapLists } from "../../util/http";
 import { Spinner, Typography } from "@material-tailwind/react";
 import Calendar from "./components/Calendar";
+import { getEventLink } from "../../helpers/gensanEvents";
 
 const COLORSCHEME = {
     color: "#fddd00",
@@ -24,7 +25,7 @@ function MsuGensanCalendar() {
     // const closeModal = () => setIsModalOpen(false);
 
     const { data: eventData, isLoading } = useQuery({
-        queryKey: ["mapData"],
+        queryKey: ["events", tenantName],
         queryFn: () => fetchMapLists(gensanCalendar),
         // refetchInterval: 5000,
     });
@@ -37,7 +38,7 @@ function MsuGensanCalendar() {
                 end: event.EndDate,
                 description: event.Description,
                 location: event.Location,
-                link: `https://msugensan.eacomm.com/single-event/?id=${event.ID}&listname=Events`,
+                link: getEventLink(event.ID),
                 color: COLORSCHEME.fillColor,
             }));
             setEventDataFormat(formattedEvents);

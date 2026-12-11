@@ -1,6 +1,6 @@
 import {
     BuildingOffice2Icon,
-    // CalendarDateRangeIcon,
+    CalendarDateRangeIcon,
     EnvelopeIcon,
     MapPinIcon,
     PhoneIcon,
@@ -14,6 +14,7 @@ import {
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { Coordinates as MapCenter } from "../../helpers/locationCenter";
+import { getEventLink, toPlainText } from "../../helpers/gensanEvents";
 // import CarouselComponent from "../../componenets/CarouselComponent";
 
 export default function MapPopUp({
@@ -24,6 +25,7 @@ export default function MapPopUp({
     isImageLoading,
     setRoute,
     route,
+    events = [],
 }) {
     const {
         Title,
@@ -277,6 +279,57 @@ export default function MapPopUp({
                                 </div>
                             ))}
 
+                        {events.length > 0 && (
+                            <div className="w-full pr-5">
+                                <Typography
+                                    variant="h6"
+                                    className="w-full mt-6 flex gap-2 px-3"
+                                >
+                                    <CalendarDateRangeIcon className="w-6 h-6 text-primary" />
+                                    Events
+                                </Typography>
+                                {events.map((event) => (
+                                    <section
+                                        key={event.ID}
+                                        className="border-solid border-gray border-2 mt-3 p-3"
+                                    >
+                                        <Typography variant="h6">
+                                            <a
+                                                href={getEventLink(event.ID)}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="!text-gray-900 hover:!text-gray-700"
+                                            >
+                                                {event.Title}
+                                            </a>
+                                        </Typography>
+                                        <Typography variant="small">
+                                            {new Date(
+                                                event.EventDate,
+                                            ).toLocaleString([], {
+                                                dateStyle: "medium",
+                                                timeStyle: "short",
+                                            })}
+                                            {event.EndDate &&
+                                                ` - ${new Date(
+                                                    event.EndDate,
+                                                ).toLocaleString([], {
+                                                    dateStyle: "medium",
+                                                    timeStyle: "short",
+                                                })}`}
+                                        </Typography>
+                                        {event.Description && (
+                                            <Typography
+                                                variant="small"
+                                                className="mt-1"
+                                            >
+                                                {toPlainText(event.Description)}
+                                            </Typography>
+                                        )}
+                                    </section>
+                                ))}
+                            </div>
+                        )}
                         {/* <CarouselComponent>
                             <section className="border-solid border-gray border-2 ">
                                 <div className="w-full p-2 align-center content-center bg-primary">
