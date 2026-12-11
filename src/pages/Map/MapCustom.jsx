@@ -60,7 +60,8 @@ export default function MapCustom({
                 baseUrl,
             );
         },
-        cacheTime: 30000 * 60,
+        staleTime: Infinity,
+        gcTime: 1000 * 60 * 60,
         enabled: !!mapData.Pictures?.Description,
     });
 

@@ -48,7 +48,8 @@ export const fetchMapImage = async (tenaneName, folderName, mapId, imagePath, ba
     const url = `${import.meta.env.VITE_MAIN_URL}${filename}`; // Construct the full URL
 
     try {
-        const response = await fetch(url);
+        // HEAD only checks existence; the <img> tag downloads the file once.
+        const response = await fetch(url, { method: "HEAD" });
         const contentType = response.headers.get("Content-Type");
         // Here we check the status code to determine if the file exists
         if (response.ok && contentType && contentType.startsWith("image/")) {
